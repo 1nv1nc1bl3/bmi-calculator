@@ -1,35 +1,91 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
 
 function App() {
-  const [count, setCount] = useState(0)
+    const [height, setHeight] = useState('');
+    const [weight, setWeight] = useState('');
+    const [result, setResult] = useState('');
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    const bmi = Number(weight / ((height * height) / 10000)).toFixed(1);
+
+    let category = '';
+    if (bmi < 18.5) category = 'Underweight';
+    else if (bmi < 25) category = 'Normal weight';
+    else if (bmi < 30) category = 'Overweight';
+    else category = 'Obese';
+
+    function handleResult() {
+        if (!height || !weight) {
+            setResult('Please enter your weight and height');
+        } else {
+            setResult(`Your BMI is ${bmi}. You are ${category}.`);
+        }
+        setWeight('');
+        setHeight('');
+        // console.log(`${weight}kg - ${height}m`);
+    }
+
+    function handleReset() {
+        setResult('');
+    }
+
+    const buttonStyle = () => {
+        return 'cursor-pointer mt-4 mb-4 border-transparent rounded-xl py-2 px-4 text-2xl shadow-xl text-mauve-400 bg-mauve-900 hover:bg-mauve-600';
+    };
+
+    return (
+        <div className='main font-display min-h-screen flex flex-col justify-center items-center bg-mauve-700'>
+            <div className='container max-w-min flex flex-col justify-center items-center rounded-2xl bg-mauve-800 shadow-xl/30 p-20'>
+                <h1 className='text-mauve-400 text-4xl mb-6'>BMI Calculator</h1>
+                <div className='form relative flex flex-col justify-center items-center gap-4 px-10 pb-10'>
+                    <label
+                        htmlFor='heightInput'
+                        className='flex flex-col items-center gap-2 text-xl text-mauve-200'
+                    >
+                        Height (cm)
+                        <input
+                            id='heightInput'
+                            className='border rounded-xl shadow-xl bg-mauve-400 text-xl text-mauve-900 px-5 py-3 text-center'
+                            type='number'
+                            value={height}
+                            onChange={(e) => setHeight(e.target.value)}
+                            placeholder='enter your height'
+                        />
+                    </label>
+                    <label
+                        htmlFor='weightInput'
+                        className='flex flex-col items-center gap-2 text-xl text-mauve-200'
+                    >
+                        Weight (kg)
+                        <input
+                            id='weightInput'
+                            className='border rounded-xl shadow-xl bg-mauve-400 text-xl text-mauve-900 px-5 py-3 text-center'
+                            type='number'
+                            value={weight}
+                            onChange={(e) => setWeight(e.target.value)}
+                            placeholder='enter your weight'
+                        />
+                    </label>
+                    <div className='buttons flex flex-row items-center gap-4'>
+                        <button
+                            className={`bmi-button cursor-pointer hover:bg-mauve-600 ${buttonStyle}`}
+                            onClick={handleResult}
+                        >
+                            Calculate
+                        </button>
+                        <button
+                            className={`reset-button cursor-pointer hover:bg-mauve-600 ${buttonStyle}`}
+                            onClick={handleReset}
+                        >
+                            Reset
+                        </button>
+                    </div>
+                    <div className='result absolute text-gray-300 text-xl bottom-0'>
+                        {result}
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
 }
 
-export default App
+export default App;
