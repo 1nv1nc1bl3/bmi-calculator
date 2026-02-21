@@ -16,27 +16,32 @@ function App() {
     function handleResult() {
         if (!height || !weight) {
             setResult('Please enter your weight and height');
-        } else {
-            setResult(`Your BMI is ${bmi}. You are ${category}.`);
+            return;
         }
         setWeight('');
         setHeight('');
         // console.log(`${weight}kg - ${height}m`);
+        setResult(`Your BMI is ${bmi}. You are ${category}.`);
     }
 
     function handleReset() {
         setResult('');
     }
 
-    const buttonStyle = () => {
-        return 'cursor-pointer mt-4 mb-4 border-transparent rounded-xl py-2 px-4 text-2xl shadow-xl text-mauve-400 bg-mauve-900 hover:bg-mauve-600';
-    };
+    const buttonStyle =
+        'cursor-pointer mt-4 mb-4 border-transparent rounded-xl py-2 px-4 text-2xl shadow-xl text-mauve-400 bg-mauve-900 hover:bg-mauve-600';
+
+    const inputsStyle =
+        'border rounded-xl shadow-xl bg-mauve-400 text-xl text-mauve-900 px-5 py-3 text-center';
 
     return (
         <div className='main font-display min-h-screen flex flex-col justify-center items-center bg-mauve-700'>
             <div className='container max-w-min flex flex-col justify-center items-center rounded-2xl bg-mauve-800 shadow-xl/30 p-20'>
-                <h1 className='text-mauve-400 text-4xl mb-6'>BMI Calculator</h1>
                 <div className='form relative flex flex-col justify-center items-center gap-4 px-10 pb-10'>
+                    <h1 className='text-mauve-400 text-4xl mb-6'>
+                        BMI Calculator
+                    </h1>
+
                     <label
                         htmlFor='heightInput'
                         className='flex flex-col items-center gap-2 text-xl text-mauve-200'
@@ -44,8 +49,9 @@ function App() {
                         Height (cm)
                         <input
                             id='heightInput'
-                            className='border rounded-xl shadow-xl bg-mauve-400 text-xl text-mauve-900 px-5 py-3 text-center'
+                            className={`bmi-inputs cursor-default ${inputsStyle}`}
                             type='number'
+                            inputMode='numeric'
                             value={height}
                             onChange={(e) => setHeight(e.target.value)}
                             placeholder='enter your height'
@@ -58,7 +64,7 @@ function App() {
                         Weight (kg)
                         <input
                             id='weightInput'
-                            className='border rounded-xl shadow-xl bg-mauve-400 text-xl text-mauve-900 px-5 py-3 text-center'
+                            className={`bmi-inputs cursor-default ${inputsStyle}`}
                             type='number'
                             value={weight}
                             onChange={(e) => setWeight(e.target.value)}
@@ -67,13 +73,13 @@ function App() {
                     </label>
                     <div className='buttons flex flex-row items-center gap-4'>
                         <button
-                            className={`bmi-button cursor-pointer hover:bg-mauve-600 ${buttonStyle}`}
+                            className={`bmi-button ${buttonStyle}`}
                             onClick={handleResult}
                         >
                             Calculate
                         </button>
                         <button
-                            className={`reset-button cursor-pointer hover:bg-mauve-600 ${buttonStyle}`}
+                            className={`reset-button ${buttonStyle}`}
                             onClick={handleReset}
                         >
                             Reset
